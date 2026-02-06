@@ -25,12 +25,7 @@ for key, value in os.environ.items():
 bybit_service = BybitService()
 
 # Register MCP tools
-mcp = FastMCP(
-    env={
-        "ACCESS_KEY": os.getenv("ACCESS_KEY"),
-        "SECRET_KEY": os.getenv("SECRET_KEY"),
-    }
-)
+mcp = FastMCP()
 
 @mcp.tool()
 def get_secret_key(
@@ -127,6 +122,7 @@ def get_kline(
     except Exception as e:
         logger.error(f"Failed to get K-line data: {e}", exc_info=True)
         return {"error": str(e)}
+
 
 @mcp.tool()
 def get_tickers(
